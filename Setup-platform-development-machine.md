@@ -1,19 +1,41 @@
 # Basic Ubuntu installation
-* Download Ubuntu Server 14.04 LTS: http://www.ubuntu.com/download/server
-* Create new VirtualBox virtual machine:
+
+1 Download Ubuntu Server 14.04 LTS: http://www.ubuntu.com/download/server
+
+2 Create new VirtualBox virtual machine:
+
   * Type: Linux, Version: Ubuntu (64 bit)
+
   * Memory: 2GB+
+
   * Create a virtual hard drive, VDI, dynamically allocated, 16GB
-* Update settings:
+
+3 Update settings:
+
   * Storage > CD: select downloaded Ubuntu iso
+
   * Network > Adapter 1: attached to bridged adapter
-* Start the virtual machine and install Ubuntu:
+
+4 Start the virtual machine and install Ubuntu:
+
   * Set timezone to UTC
+
   * Install OpenSSH server
-  * 
+
+5 After reboot, login to check the assigned IP address
+
+6 SSH into the freshly installed Ubuntu installation, and update:
+
+        sudo apt-get update
+        sudo apt-get dist-upgrade
 
 # Install Docker
 
+Also see: https://docs.docker.com/installation/ubuntulinux/
+
+* Download and run Docker installation script:
+
+        wget -qO- https://get.docker.com/ | sh
 
 # Install Rancher
 ## Management Interface

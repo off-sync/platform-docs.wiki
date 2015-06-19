@@ -51,7 +51,16 @@ Also see: https://docs.docker.com/installation/ubuntulinux/
 
         sudo docker run -d --restart=always -p 8080:8080 rancher/server
 
+2. Add IP of virtual machine to hosts file, e.g.:
+
+        192.168.0.101	platform-dev
+
+3. Browse to the management interface: http://platform-dev:8080
+
+4. Enable Access Control
+
 Also see: http://rancherio.github.io/rancher/docs/installing-rancher/installing-server/
 
 ## Agent
 
+1. 

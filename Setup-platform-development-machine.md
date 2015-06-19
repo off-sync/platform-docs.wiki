@@ -51,7 +51,7 @@ Also see: https://docs.docker.com/installation/ubuntulinux/
 
         sudo docker run -d --restart=always -p 8080:8080 rancher/server
 
-2. Add IP of virtual machine to hosts file, e.g.:
+2. Add IP of virtual machine to the hosts files of the development workstation AND the virtual machine, e.g.:
 
         192.168.0.101	platform-dev
 
@@ -72,4 +72,10 @@ Also see: http://rancherio.github.io/rancher/docs/installing-rancher/installing-
         backend=true
         frontend=true
 
-3. 
+3. Copy the docker run command from step 4 and paste this into an editor
+
+4. Add the following parameter to the docker run command: --add-host "platform-dev:<ip of virtual machine>"
+
+5. Run the command on the virtual machine.
+
+6. Wait 1-2 minutes for the agent to finish the initial run.

@@ -63,4 +63,13 @@ Also see: http://rancherio.github.io/rancher/docs/installing-rancher/installing-
 
 ## Agent
 
-1. 
+1. Go to the add custom host page: http://platform-dev:8080/static/infrastructure/hosts/add/custom
+
+2. Add all labels:
+
+        mgmt=true
+        platform=true
+        backend=true
+        frontend=true
+
+3. 

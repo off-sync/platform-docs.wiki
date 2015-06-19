@@ -1,3 +1,5 @@
+*Note - work in progress: trying to find a solution for using the platform-dev hostname; this is currently giving problems when the Rancher network agent is started*
+
 # Basic Ubuntu installation
 
 1. Download Ubuntu Server 14.04 LTS: <http://www.ubuntu.com/download/server>

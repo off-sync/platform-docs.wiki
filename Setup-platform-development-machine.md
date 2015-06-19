@@ -63,7 +63,7 @@ Also see: [http://rancherio.github.io/rancher/docs/installing-rancher/installing
 
 ## Agent
 
-1. Go to the add custom host page: [http://platform-dev:8080/static/infrastructure/hosts/add/custom]
+1. Go to the add custom host page: (http://platform-dev:8080/static/infrastructure/hosts/add/custom)
 
 2. Add all labels:
 

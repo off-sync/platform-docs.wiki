@@ -31,11 +31,11 @@
 
 # Install Docker
 
-Also see: https://docs.docker.com/installation/ubuntulinux/
-
 1. Download and run Docker installation script:
 
         wget -qO- https://get.docker.com/ | sh
+
+Also see: https://docs.docker.com/installation/ubuntulinux/
 
 # Create snapshot
 
@@ -44,7 +44,14 @@ Also see: https://docs.docker.com/installation/ubuntulinux/
 2. Open the Snapshots view and click on 'Take Snapshot'.
 
 # Install Rancher
+
 ## Management Interface
+
+1. Start the Rancher management server:
+
+        sudo docker run -d --restart=always -p 8080:8080 rancher/server
+
+Also see: http://rancherio.github.io/rancher/docs/installing-rancher/installing-server/
 
 ## Agent
 

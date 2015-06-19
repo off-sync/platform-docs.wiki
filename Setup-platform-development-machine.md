@@ -47,13 +47,13 @@ Also see: <https://docs.docker.com/installation/ubuntulinux/>
 
 ## Management Interface
 
-1. Start the Rancher management server:
-
-        sudo docker run -d --restart=always -p 8080:8080 rancher/server
-
-2. Add IP of virtual machine to the hosts files of the development workstation AND the virtual machine, e.g.:
+1. Add IP of virtual machine to the hosts files of the development workstation AND the virtual machine, e.g.:
 
         192.168.0.101	platform-dev
+
+2. Start the Rancher management server:
+
+        sudo docker run -d --restart=always -p 8080:8080 --add-host "platform-dev:<ip of virtual machine>" --name rancher-mgmt rancher/server
 
 3. Browse to the management interface: http://platform-dev:8080
 

@@ -49,15 +49,11 @@ Also see: <https://docs.docker.com/installation/ubuntulinux/>
 
 ## Management Interface
 
-1. Add IP of virtual machine to the hosts files of the development workstation AND the virtual machine, e.g.:
+1. Start the Rancher management server:
 
-        192.168.0.101	platform-dev
+        sudo docker run -d --restart=always -p 8080:8080 --name rancher-mgmt rancher/server
 
-2. Start the Rancher management server:
-
-        sudo docker run -d --restart=always -p 8080:8080 --add-host "platform-dev:<ip of virtual machine>" --name rancher-mgmt rancher/server
-
-3. Browse to the management interface: http://platform-dev:8080
+3. Browse to the management interface: http://<vm ip>:8080
 
 4. Enable Access Control
 
@@ -65,7 +61,7 @@ Also see: <http://rancherio.github.io/rancher/docs/installing-rancher/installing
 
 ## Agent
 
-1. Go to the add custom host page: <http://platform-dev:8080/static/infrastructure/hosts/add/custom>
+1. Go to the add custom host page: <http://<vm ip>:8080/static/infrastructure/hosts/add/custom>
 
 2. Add all labels:
 
@@ -74,12 +70,6 @@ Also see: <http://rancherio.github.io/rancher/docs/installing-rancher/installing
         backend=true
         frontend=true
 
-3. Copy the docker run command from step 4 and paste this into an editor
+3. Copy-paste the docker run command from step 4 and run this on the virtual machine.
 
-4. Add the following parameter to the docker run command:
-
-        --add-host "platform-dev:<ip of virtual machine>"
-
-5. Run the command on the virtual machine.
-
-6. Wait 1-2 minutes for the agent to finish the initial run.
+4. Wait 1-2 minutes for the agent to finish the initial run.

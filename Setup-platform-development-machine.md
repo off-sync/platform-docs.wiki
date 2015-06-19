@@ -1,6 +1,6 @@
 # Basic Ubuntu installation
 
-1. Download Ubuntu Server 14.04 LTS: [http://www.ubuntu.com/download/server]
+1. Download Ubuntu Server 14.04 LTS: <http://www.ubuntu.com/download/server>
 
 2. Create new VirtualBox virtual machine:
 
@@ -35,7 +35,7 @@
 
         wget -qO- https://get.docker.com/ | sh
 
-Also see: [https://docs.docker.com/installation/ubuntulinux/]
+Also see: <https://docs.docker.com/installation/ubuntulinux/>
 
 # Create snapshot
 
@@ -59,11 +59,11 @@ Also see: [https://docs.docker.com/installation/ubuntulinux/]
 
 4. Enable Access Control
 
-Also see: [http://rancherio.github.io/rancher/docs/installing-rancher/installing-server/]
+Also see: <http://rancherio.github.io/rancher/docs/installing-rancher/installing-server/>
 
 ## Agent
 
-1. Go to the add custom host page: (http://platform-dev:8080/static/infrastructure/hosts/add/custom)
+1. Go to the add custom host page: <http://platform-dev:8080/static/infrastructure/hosts/add/custom>
 
 2. Add all labels:
 

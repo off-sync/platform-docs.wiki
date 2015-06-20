@@ -53,7 +53,7 @@ Also see: <https://docs.docker.com/installation/ubuntulinux/>
 
         sudo docker run -d --restart=always -p 8080:8080 --name rancher-mgmt rancher/server
 
-3. Browse to the management interface: http://<vm ip>:8080
+3. Browse to the management interface: http://{{vm ip}}:8080
 
 4. Enable Access Control
 

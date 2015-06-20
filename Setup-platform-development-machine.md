@@ -51,7 +51,7 @@ Also see: <https://docs.docker.com/installation/ubuntulinux/>
 
 1. Start the Rancher management server:
 
-        sudo docker run -d --restart=always -p 8080:8080 --name rancher-mgmt rancher/server:beta
+        sudo docker run -d --restart=always -p 8080:8080 --name rancher-mgmt rancher/server:v0.24.0
 
 3. Browse to the management interface: http://{{vm ip}}:8080
 

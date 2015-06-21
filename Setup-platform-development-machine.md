@@ -61,7 +61,7 @@ Also see: <http://rancherio.github.io/rancher/docs/installing-rancher/installing
 
 ## Agent
 
-1. Go to the add custom host page: <http://<vm ip>:8080/static/infrastructure/hosts/add/custom>
+1. Go to the add custom host page: <http://{[vm ip}}:8080/static/infrastructure/hosts/add/custom>
 
 2. Add all labels:
 
@@ -70,6 +70,10 @@ Also see: <http://rancherio.github.io/rancher/docs/installing-rancher/installing
         backend=true
         frontend=true
 
-3. Copy-paste the docker run command from step 4 and run this on the virtual machine.
+3. Copy-paste the docker run command from step 4 in an editor and add the following parameter:
 
-4. Wait 1-2 minutes for the agent to finish the initial run.
+        -e CATTLE_AGENT_IP={{vm ip}}
+
+4. Run the amended command on the virtual machine.
+
+5. Wait 1-2 minutes for the agent to finish the initial run.

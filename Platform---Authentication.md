@@ -10,13 +10,22 @@ With respect to authentication we distinguish three types of apps:
 
 TODO:
 
-*. authentication via session cookie
+* authentication via session cookie
 
 #### Apps with API authentication
 
 TODO:
 
-*. authentication via app public/private key and session cookie
-*. fine-grained authorization on commands and queries
-**. mapping from method+uri pattern -> command/query
-**. lookup of command/query permissions for logged in user + app combination
+* authentication via app public/private key and session cookie
+* fine-grained authorization on commands and queries
+  * mapping from method+uri pattern -> command/query
+  * lookup of command/query permissions for logged in user + app combination
+
+##### Authorizing API requests
+
+* Clients must add the `X-Off-Sync-Auth` header to API requests
+* The value of this header is: {{version}}.{{sessionId}}.{{appId}}.{{timestamp}}.{{signature}}
+  * Version is the authentication header version (currently `v1`).
+  * Session Id and App Id are self-explanatory.
+  * Timestamp is a Unix timestamp in seconds.
+  * Signature is the 

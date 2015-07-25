@@ -3,9 +3,20 @@ The Off-Sync.com Platform provides integrated authentication for all apps expose
 With respect to authentication we distinguish three types of apps:
 
 1. Apps without authentication (i.e. public web site);
-1. Apps with simple authentication (i.e. web site that requires a user to be logged in);
+1. Apps with simple authentication (i.e. web sites that requires a user to be logged in);
 1. Apps with API authentication.
 
 #### Apps with simple authentication
 
+TODO:
+
+*. authentication via session cookie
+
 #### Apps with API authentication
+
+TODO:
+
+*. authentication via app public/private key and session cookie
+*. fine-grained authorization on commands and queries
+**. mapping from method+uri pattern -> command/query
+**. lookup of command/query permissions for logged in user + app combination

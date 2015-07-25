@@ -45,8 +45,9 @@
 	end
 
 ## Add the worker hosts to Rancher
-1. Open the Rancher Management interface: http://192.168.0.200
-2. Add the hosts - give one host the frontend=true label and the other the backend=true label.
+1. Open the Rancher Management interface: http://192.168.0.200:8080
+1. Setup authentication
+1. Add the hosts - give one host the frontend=true label and the other the backend=true label.
 
 ## Create platform with rancher-compose
 

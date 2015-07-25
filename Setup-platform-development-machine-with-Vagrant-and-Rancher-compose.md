@@ -97,7 +97,7 @@
 	  labels:
 		OFF_SYNC_PLATFORM_PROXY_HOSTNAMES: auth.dev-bas.off-sync.net
 		OFF_SYNC_PLATFORM_PROXY_NAME: platform_auth
-		io.rancher.scheduler.affinity:host_label: frontend=true
+		io.rancher.scheduler.affinity:host_label: backend=true
 	  tty: true
 	  image: offsync/platform-auth
 	  stdin_open: true

@@ -5,6 +5,6 @@ With respect to authentication there are three types of apps:
 1. Apps with simple authentication (i.e. web site that requires a user to be logged in);
 1. Apps with API authentication.
 
-## Apps with simple authentication
+#### Apps with simple authentication
 
-## Apps with API authentication
+#### Apps with API authentication

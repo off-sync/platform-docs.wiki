@@ -1,5 +1,4 @@
 ## Create virtual machines with Vagrant
-
 	Vagrant.configure(2) do |config|
 		# generic
 		config.vm.provider "virtualbox" do |vb|
@@ -45,3 +44,72 @@
 		end
 	end
 
+## Create platform with rancher-compose
+
+### docker-compose.yml
+	redis:
+	  ports:
+	  - 6379:6379/tcp
+	  labels:
+		io.rancher.scheduler.affinity:host_label: backend=true
+	  tty: true
+	  image: redis:latest
+	  stdin_open: true
+	proxy:
+	  ports:
+	  - 80:80/tcp
+	  - 443:443/tcp
+	  labels:
+		io.rancher.sidekicks: platform-proxy-rancher
+		io.rancher.scheduler.affinity:host_label: frontend=true
+	  tty: true
+	  image: nginx:latest
+	  volumes:
+	  - /etc/nginx
+	  stdin_open: true
+	platform-tokens-redis:
+	  labels:
+		OFF_SYNC_PLATFORM_PROXY_HOSTNAMES: tokens.dev-bas.off-sync.net
+		OFF_SYNC_PLATFORM_PROXY_NAME: platform_tokens
+		io.rancher.scheduler.affinity:host_label: backend=true
+	  tty: true
+	  image: offsync/platform-tokens-redis
+	  links:
+	  - redis:redis
+	  stdin_open: true
+	platform-proxy-rancher:
+	  labels:
+		io.rancher.scheduler.affinity:host_label: frontend=true
+	  tty: true
+	  image: offsync/platform-proxy-rancher
+	  stdin_open: true
+	  volumes_from:
+	  - proxy
+	  volumes:
+	  - /var/run/docker.sock:/var/run/docker.sock
+	  privileged: true
+	platform-auth:
+	  labels:
+		OFF_SYNC_PLATFORM_PROXY_HOSTNAMES: auth.dev-bas.off-sync.net
+		OFF_SYNC_PLATFORM_PROXY_NAME: platform_auth
+		io.rancher.scheduler.affinity:host_label: frontend=true
+	  tty: true
+	  image: offsync/platform-auth
+	  stdin_open: true
+
+### rancher-compose.yml
+	redis:
+	  scale: 1
+	proxy:
+	  scale: 1
+	platform-tokens-redis:
+	  scale: 1
+
+### Helper file: rc.bat
+	@echo off
+
+	set URL=http://192.168.0.200:8080/
+	set ACCESS_KEY={{Rancher API access key}}
+	set SECRET_KEY={{Rancher API secret key}}
+
+	rancher-compose --url %URL% --access-key %ACCESS_KEY% --secret-key %SECRET_KEY% -p platform %*

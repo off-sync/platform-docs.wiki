@@ -1,4 +1,4 @@
-The Off-Sync.com Platform provides integration authentication for all apps exposed via the proxy.
+The Off-Sync.com Platform provides integrated authentication for all apps exposed via the proxy.
 
 With respect to authentication there are three types of apps:
 1. Apps without authentication (i.e. public web site);

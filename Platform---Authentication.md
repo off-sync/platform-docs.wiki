@@ -11,6 +11,7 @@ With respect to authentication we distinguish three types of apps:
 TODO:
 
 * authentication via session cookie
+* redirect to Off-Sync.com login page if not present
 
 #### Apps with API authentication
 

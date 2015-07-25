@@ -28,5 +28,5 @@ TODO:
 * The value of this header is: `{{version}}.{{sessionId}}.{{timestamp}}.{{signature}}`
   * Version is the authentication header version (currently `v1`).
   * Session Id is self-explanatory, can be empty for session-less requests (app-to-app).
-  * Timestamp is a Unix timestamp in seconds.
+  * Timestamp is a Unix UTC timestamp in seconds.
   * Signature is the Base64 encoded PSS-SHA1 signature of `{{version}}.{{sessionId}}.{{timestamp}}`.

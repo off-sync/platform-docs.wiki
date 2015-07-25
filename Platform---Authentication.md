@@ -24,8 +24,8 @@ TODO:
 ##### Authorizing API requests
 
 * Clients must add the `X-Off-Sync-Auth` header to API requests
-* The value of this header is: `{{version}}.{{sessionId}}.{{appId}}.{{timestamp}}.{{signature}}`
+* The value of this header is: `{{version}}.{{appId}}.{{sessionId}}.{{timestamp}}.{{signature}}`
   * Version is the authentication header version (currently `v1`).
-  * Session Id and App Id are self-explanatory.
+  * App Id and Session Id are self-explanatory.
   * Timestamp is a Unix timestamp in seconds.
-  * Signature is the Base64 encoded PSS-SHA1 signature of `{{version}}.{{sessionId}}.{{appId}}.{{timestamp}}`.
+  * Signature is the Base64 encoded PSS-SHA1 signature of `{{version}}.{{appId}}.{{sessionId}}.{{timestamp}}`.

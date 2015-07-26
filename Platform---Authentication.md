@@ -12,6 +12,7 @@ TODO:
 
 * authentication via session cookie
 * redirect to Off-Sync.com login page if not present
+* app must have callback handler for passing in the session id
 
 #### Apps with API authentication
 
